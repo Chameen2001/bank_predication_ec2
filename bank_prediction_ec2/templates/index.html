@@ -2,54 +2,78 @@
 <html>
 <head>
     <title>Bank Term Deposit Prediction</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
-    <div class="container mt-5">
-        <h2 class="mb-4">Bank Term Deposit Prediction</h2>
-        <form action="/predict" method="post" class="row g-3">
-            <div class="col-md-6">
-                <label for="age" class="form-label">Age</label>
-                <input type="number" class="form-control" name="age" id="age" required>
-            </div>
-            <div class="col-md-6">
-                <label for="job" class="form-label">Job</label>
-                <input type="text" class="form-control" name="job" id="job" required>
-            </div>
-            <div class="col-md-6">
-                <label for="marital" class="form-label">Marital</label>
-                <input type="text" class="form-control" name="marital" id="marital" required>
-            </div>
-            <div class="col-md-6">
-                <label for="education" class="form-label">Education</label>
-                <input type="text" class="form-control" name="education" id="education" required>
-            </div>
-            <div class="col-md-4">
-                <label for="default" class="form-label">Default</label>
-                <input type="text" class="form-control" name="default" id="default" required>
-            </div>
-            <div class="col-md-4">
-                <label for="housing" class="form-label">Housing</label>
-                <input type="text" class="form-control" name="housing" id="housing" required>
-            </div>
-            <div class="col-md-4">
-                <label for="loan" class="form-label">Loan</label>
-                <input type="text" class="form-control" name="loan" id="loan" required>
-            </div>
-            <div class="col-12">
-                <button type="submit" class="btn btn-primary">Predict</button>
-            </div>
-        </form>
+    <h2>Bank Term Deposit Prediction</h2>
+    <form action="/predict" method="post">
+        Age: <input type="number" name="age" required><br>
+        Balance: <input type="number" name="balance" required><br>
+        Day: <input type="number" name="day" required><br>
+        Campaign: <input type="number" name="campaign" required><br>
+        Pdays: <input type="number" name="pdays" required><br>
+        Previous: <input type="number" name="previous" required><br>
+        Job: <input type="text" name="job" required><br>
+        Marital: <input type="text" name="marital" required><br>
+        Education: <input type="text" name="education" required><br>
+        Default: <input type="text" name="default" required><br>
+        Housing: <input type="text" name="housing" required><br>
+        Loan: <input type="text" name="loan" required><br>
+        Contact: <input type="text" name="contact" required><br>
+        Month: <input type="text" name="month" required><br>
+        Poutcome: <input type="text" name="poutcome" required><br>
+        <input type="submit" value="Predict">
+    </form>
 
-        {% if prediction_text %}
-            <div class="alert alert-info mt-4" role="alert">
-                {{ prediction_text }}
-            </div>
-        {% endif %}
-    </div>
-
-    <!-- Bootstrap JS (optional, for components like modals) -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    {% if prediction_text %}
+        <h3>{{ prediction_text }}</h3>
+    {% endif %}
 </body>
 </html>
+
+
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Bank Term Deposit Prediction</title>
+</head>
+<body>
+    <h2>Bank Term Deposit Prediction</h2>
+    <form action="/predict" method="post">
+        Age: <input type="number" name="age" required><br>
+        Balance: <input type="number" name="balance" required><br>
+        Job:
+        <select name="job" required>
+            <option value="admin.">Admin</option>
+            <option value="technician">Technician</option>
+            <option value="blue-collar">Blue-collar</option>
+            <option value="management">Management</option>
+            <option value="retired">Retired</option>
+            <option value="other">Other</option>
+        </select><br>
+        Marital:
+        <select name="marital" required>
+            <option value="married">Married</option>
+            <option value="single">Single</option>
+            <option value="divorced">Divorced</option>
+        </select><br>
+        Education:
+        <select name="education" required>
+            <option value="primary">Primary</option>
+            <option value="secondary">Secondary</option>
+            <option value="tertiary">Tertiary</option>
+            <option value="unknown">Unknown</option>
+        </select><br>
+        Contact:
+        <select name="contact" required>
+            <option value="cellular">Cellular</option>
+            <option value="telephone">Telephone</option>
+            <option value="unknown">Unknown</option>
+        </select><br>
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if prediction_text %}
+        <h3>{{ prediction_text }}</h3>
+    {% endif %}
+</body>
+</html> -->
